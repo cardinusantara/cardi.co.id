@@ -20,8 +20,18 @@ const isHomePage = pathname === '/' || pathname === '/en' || pathname === '/zh';
 ---
 <nav id="mainNav">
   <div class="navIn">
-    <a class="brand" href={translatePath('/')} style="display:flex; align-items:center;">
-      <img src="/logocardi.png" alt="Cardi" width="110" style="width:110px; height:auto; max-height:38px; display:block; object-fit:contain;" />
+    <a class="brand brand-new" href={translatePath('/')} aria-label="Cardi — ke beranda">
+      <svg class="brand-mark" viewBox="-20 -20 40 40" aria-hidden="true">
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(0)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(45)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(90)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(135)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(180)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(225)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(270)" />
+        <ellipse cy="-9" rx="4.2" ry="10" fill="currentColor" transform="rotate(315)" />
+      </svg>
+      <span>cardi</span>
     </a>
     
     <!-- Desktop Menu -->
@@ -204,6 +214,20 @@ const isHomePage = pathname === '/' || pathname === '/en' || pathname === '/zh';
 </script>
 
 <style>
+  /* Logo baru dari Cardi-Brand-Check-Plus.html (mark 8 ellipse + wordmark) */
+  .brand-new {
+    gap: 6px;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -1px;
+    color: #1857b6;
+  }
+  .brand-new .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    color: #1857b6;
+  }
   .mob-section-title {
     display: flex;
     align-items: center;
