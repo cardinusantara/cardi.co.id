@@ -671,6 +671,7 @@ const pageMeta = metaContent[currentLang] || metaContent.id;
   }
 
   .bcp .card {
+    gap: 0; /* menimpa aturan global .card */
     transition: 0.2s;
   }
 
@@ -683,7 +684,14 @@ const pageMeta = metaContent[currentLang] || metaContent.id;
   .bcp .art {
     display: block;
     width: 100%;
+    overflow: hidden;
     background: radial-gradient(ellipse at bottom, #fff, #e8f2ff);
+  }
+
+  .bcp .art svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .bcp .card + .card .art {
@@ -1034,15 +1042,25 @@ const pageMeta = metaContent[currentLang] || metaContent.id;
 
     .bcp .card {
       display: flex;
+      flex-direction: row; /* menimpa aturan global .card yang column */
       align-items: center;
+      gap: 0;
       border-radius: 17px;
     }
 
     .bcp .art {
-      width: 32%;
+      position: relative;
+      width: 34%;
+      flex: none;
       align-self: stretch;
-      height: auto;
       min-height: 130px;
+    }
+
+    .bcp .art svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
     }
 
     .bcp .info {
@@ -1237,10 +1255,6 @@ const pageMeta = metaContent[currentLang] || metaContent.id;
 
     // Ilustrasi kartu: toko (brand sudah ada) atau tanaman (belum punya brand)
     function art(shop) {
-      const viewBox = matchMedia('(max-width:720px)').matches
-        ? '90 -25 240 252'
-        : '0 0 420 202';
-
       const awning = Array.from({ length: 7 }, (_, i) => {
         const fill = i % 2 ? '#fff' : 'url(#g)';
         return `<path fill="${fill}" d="M${140 + i * 20} 57h20L${120 + 26 * (i + 1)} 84q-13 26-26 0Z"/>`;
@@ -1262,7 +1276,8 @@ const pageMeta = metaContent[currentLang] || metaContent.id;
            <rect x="157" y="111" width="106" height="21" rx="6" fill="#95caff"/>
            <path stroke="white" d="M210 144v20m-10-10h20m-17-7 14 14m0-14-14 14"/>`;
 
-      return `<svg class="art" viewBox="${viewBox}" xmlns="http://www.w3.org/2000/svg">
+      return `<div class="art">
+        <svg viewBox="0 0 420 202" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="g" x2=".7" y2="1">
             <stop stop-color="#74bbff"/>
@@ -1279,7 +1294,8 @@ const pageMeta = metaContent[currentLang] || metaContent.id;
         </g>
         <ellipse cx="210" cy="177" rx="91" ry="7" fill="#c6dcff"/>
         <g stroke="#133b8c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${scene}</g>
-      </svg>`;
+        </svg>
+      </div>`;
     }
 
     // ---------- Navigasi ----------
