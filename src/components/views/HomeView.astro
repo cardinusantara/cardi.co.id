@@ -3,8 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
 import HeroStory from '../HeroStory.astro';
-import Journey from '../Journey.astro';
-import ScrollFlowSection from '../ScrollFlowSection.astro';
 import { getLangFromUrl, useTranslations, useTranslatedPath } from '../../i18n/utils';
 import type { LangKey } from '../../i18n/ui';
 
@@ -17,334 +15,875 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 ---
 
-<Layout title={t('seo.homeTitle')} description={t('seo.homeDesc')} lang={lang} hasIntro={true}>
-  <!-- NAV -->
+<!-- Animasi pembuka dinonaktifkan sementara (hasIntro=false) -->
+<Layout title={t('seo.homeTitle')} description={t('seo.homeDesc')} lang={lang} hasIntro={false}>
+  <link rel="preconnect" href="https://fonts.googleapis.com" slot="head" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin slot="head" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+    slot="head"
+  />
+
+  <!-- NAV (lama, dipertahankan) -->
   <Navbar lang={lang} />
 
-  <!-- HERO -->
+  <!-- ANIMASI PEMBUKA CARDI & LOGO (dinonaktifkan sementara, tinggal aktifkan lagi jika perlu)
   <div class="hero">
     <HeroStory lang={lang} />
   </div>
+  -->
 
-  <!-- PERJALANAN PELANGGAN (JOURNEY) -->
-  <section class="sec sec-tight">
-    <div class="wrap">
-      <Journey lang={lang} />
+  <!-- LANDING PAGE 2027 -->
+  <main id="top" class="lp27">
+<section class="lp-hero">
+  <svg class="lp-hero-mark" viewBox="0 0 40 40" aria-hidden="true">
+    <g fill="#fff">
+      <ellipse cx="20" cy="9" rx="5" ry="9"/><ellipse cx="20" cy="31" rx="5" ry="9"/>
+      <ellipse cx="9" cy="20" rx="9" ry="5"/><ellipse cx="31" cy="20" rx="9" ry="5"/>
+      <ellipse cx="11.5" cy="11.5" rx="5" ry="9" transform="rotate(-45 11.5 11.5)"/>
+      <ellipse cx="28.5" cy="28.5" rx="5" ry="9" transform="rotate(-45 28.5 28.5)"/>
+      <ellipse cx="28.5" cy="11.5" rx="5" ry="9" transform="rotate(45 28.5 11.5)"/>
+      <ellipse cx="11.5" cy="28.5" rx="5" ry="9" transform="rotate(45 11.5 28.5)"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <p class="kicker" style="color:var(--blue-hi)">Company Profile · Edisi 2027</p>
+    <h1 style="margin-top:22px">Power your <em>business.</em></h1>
+    <div class="lp-hero-sub">
+      <div>
+        <p>Dari Google presence pertama sampai AI agent yang bekerja 24/7. Satu ekosistem, satu mitra, satu tujuan: bisnis Anda tumbuh dan dipercaya.</p>
+        <!-- Tagline dimatikan sementara
+        <span class="tag">Dilihat, diingat, dipercaya, lalu dibeli.</span>
+        -->
+      </div>
+      <div class="lp-hero-cta">
+        <a class="btn btn-blue" href={translatePath("/cek-brand/")}>Cek brand gratis <span class="arrow">→</span></a>
+        <a class="btn btn-line" href="https://wa.me/6281289895646">WhatsApp</a>
+      </div>
     </div>
-  </section>
+    <div class="lp-strip">
+      <div><b class="lp-num">10+</b><span>Tahun pengalaman</span></div>
+      <div><b class="lp-num">200+</b><span>Klien dalam 12 bulan</span></div>
+      <div><b class="lp-num">280+</b><span>Brand dikelola</span></div>
+      <div><b class="lp-num">Rp453 M+</b><span>Omzet dikelola, 12 bulan</span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- DUA PINTU -->
-  <section class="sec" id="pintu">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>{t('doors.title')}</h2>
+<div id="pintu"></div>
+<section id="ekosistem">
+  <div class="wrap split">
+    <div class="split-head">
+      <p class="kicker">01 · Ekosistem</p>
+      <h2>Tiga lini, satu alur pertumbuhan</h2>
+      <p class="lead">Idea, brand, produk, go-to-market, growth, investasi, sampai exit. Setiap lini menutup satu bagian perjalanan itu.</p>
+    </div>
+    <div class="eco">
+      <article>
+        <span class="idx">01</span>
+        <h3>CardiX</h3>
+        <span class="role">Create &amp; Captivate</span>
+        <ul>
+          <li>Owned media &amp; komunitas (Foodinhands)</li>
+          <li>Produksi kreatif dan konten AI</li>
+          <li>Pengembangan IP, karakter &amp; game</li>
+        </ul>
+        <a class="go" href="https://xworks.cardi.co.id">xworks.cardi.co.id</a>
+      </article>
+      <article>
+        <span class="idx">02</span>
+        <h3>Cardi Nusantara</h3>
+        <span class="role">Build &amp; Grow</span>
+        <ul>
+          <li>Brand strategy, naming &amp; identitas</li>
+          <li>Digital marketing &amp; campaign</li>
+          <li>Sales growth &amp; marketplace</li>
+        </ul>
+        <a class="go" href="https://nusantara.cardi.co.id">nusantara.cardi.co.id</a>
+      </article>
+      <article>
+        <span class="idx">03</span>
+        <h3>Cardi Agent AI</h3>
+        <span class="role">Automate &amp; Scale</span>
+        <ul>
+          <li>AI assistant &amp; CRM</li>
+          <li>Customer loyalty</li>
+          <li>Workflow automation</li>
+        </ul>
+        <a class="go" href="https://aiagent.cardi.co.id">aiagent.cardi.co.id</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band-mist">
+  <div class="wrap split">
+    <div class="split-head">
+      <p class="kicker">Cara kerja</p>
+      <h2>Dari dilihat sampai dibeli</h2>
+      <p class="lead">Brand yang jelas lebih cepat dipercaya. Kami menyusun strategi, pemasaran, penjualan, dan sistem sesuai tahap pertumbuhan Anda.</p>
+    </div>
+    <div class="flow">
+      <div><em>Dilihat · Seen</em><b>Awareness</b><p>Visibilitas di Google, media sosial, dan komunitas.</p></div>
+      <div><em>Diingat · Remembered</em><b>Recall</b><p>Identitas, positioning, dan pesan yang konsisten.</p></div>
+      <div><em>Dipercaya · Trusted</em><b>Consideration</b><p>Bukti produk, ulasan pelanggan, dan studi kasus.</p></div>
+      <div><em>Dibeli · Bought</em><b>Repeat</b><p>CTA, follow-up sales, CRM, dan loyalitas pelanggan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="brand">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker">02 · Brand</p>
+        <h2>Brand Building &amp; Rebranding</h2>
+        <p class="lead">Mulai dari cek brand gratis, lalu pilih paket sesuai tahap bisnis Anda, dari identitas sampai peluncuran.</p>
       </div>
-      <div class="grid g2">
-        <!-- Pintu 1: Cardi Nusantara -->
-        <article class="door door-nus">
-          <div class="meta">
-            <span class="k">{t('doors.nusBadge')}</span>
-            <span>{t('doors.nusDomain')}</span>
-          </div>
-          <h3>Cardi Nusantara</h3>
-          <p class="quote">{t('doors.nusQuote')}</p>
-          <p>{t('doors.nusDesc')}</p>
-          <div class="mini g2 grid">
-            <div class="mini-item"><b>{t('doors.nusItem1Title')}</b>{t('doors.nusItem1Desc')}</div>
-            <div class="mini-item"><b>{t('doors.nusItem2Title')}</b>{t('doors.nusItem2Desc')}</div>
-          </div>
-          <a class="btn btn-nus" href="https://cardinusantara.com/" target="_blank" rel="noopener noreferrer">{t('doors.nusBtn')}</a>
-        </article>
-
-        <!-- Pintu 2: Cardi Agent -->
-        <article class="door door-agent">
-          <div class="meta">
-            <span class="k">{t('doors.agentBadge')}</span>
-            <span>{t('doors.agentDomain')}</span>
-          </div>
-          <h3>Cardi Agent</h3>
-          <p class="quote">{t('doors.agentQuote')}</p>
-          <p>{t('doors.agentDesc')}</p>
-          <div class="mini g2 grid">
-            <div class="mini-item"><b>{t('doors.agentItem1Title')}</b>{t('doors.agentItem1Desc')}</div>
-            <div class="mini-item"><b>{t('doors.agentItem2Title')}</b>{t('doors.agentItem2Desc')}</div>
-            <div class="mini-item"><b>{t('doors.agentItem3Title')}</b>{t('doors.agentItem3Desc')}</div>
-            <div class="mini-item"><b>{t('doors.agentItem4Title')}</b>{t('doors.agentItem4Desc')}</div>
-          </div>
-          <a class="btn btn-agent" href="https://aiagent.cardi.co.id/" target="_blank" rel="noopener noreferrer">{t('doors.agentBtn')}</a>
-        </article>
+      <div>
+        <div class="cek">
+          <div><p class="kicker" style="color:var(--blue-hi)">Mulai dari sini · Gratis</p><h3>Cek Brand Gratis</h3><p>Diagnosa mandiri dalam sekitar 5 menit. Beri skor 1–10 untuk tiap pilar Dilihat, Diingat, dan Dipercaya (total dari 30). Hasilnya berupa rekomendasi channel, budget, dan eksekusi.</p></div>
+          <a class="btn btn-blue btn-sm" href={translatePath("/cek-brand/")}>Cek brand gratis <span class="arrow">→</span></a>
+        </div>
+        <div class="item">
+          <div><h4>Basic</h4><p class="sub">Untuk mulai membangun identitas brand.</p></div>
+          <ul><li>Brand naming</li><li>Logo brand</li><li>Filosofi logo</li></ul>
+          
+        </div>
+        <div class="item">
+          <div><h4>Pro</h4><p class="sub">Identitas profesional untuk komunikasi yang konsisten.</p></div>
+          <ul><li>Seluruh cakupan Basic</li><li>Color palette &amp; typography</li><li>Name card, brand guideline</li></ul>
+          
+        </div>
+        <div class="item hot">
+          <div><span class="pick">Rekomendasi</span><h4>Launch</h4><p class="sub">Materi visual dan promosi untuk siap diluncurkan.</p></div>
+          <ul><li>Seluruh cakupan Pro</li><li>Menu &amp; packaging design</li><li>4 poster promosi, 9 template feed</li></ul>
+          
+        </div>
+        <div class="item">
+          <div><h4>Enterprise</h4><p class="sub">Riset pasar, positioning, brand book, dan launch. Brand Blueprint sudah termasuk.</p></div>
+          <ul><li>Riset pasar, persona &amp; positioning</li><li>Brand DNA, story &amp; personality</li><li>Brand Book (2 revisi minor)</li></ul>
+          
+        </div>
+        <p class="note">Brand Blueprint dapat dipesan terpisah. Pengurusan HKI, produksi fisik, dan layanan tambahan di luar paket.</p>
       </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Strip -->
-      <div class="strip" style="border-radius:20px;margin-top:24px;padding:24px 28px">
-        <div class="strip-in">
-          <p>{t('doors.stripText')}</p>
-          <a class="btn btn-dark" href={translatePath('/cek-brand/')}>{t('doors.stripBtn')}</a>
+<section id="strategy" class="band-mist">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker">Strategi &amp; Leadership</p>
+        <h2>Campaign Strategy &amp; Fractional CBO</h2>
+        <p class="lead">Untuk brand yang sudah punya target pertumbuhan, tetapi belum punya arah marketing yang jelas.</p>
+      </div>
+      <div>
+        <div class="item">
+          <div><h4>Campaign Accelerator</h4><p class="sub">Untuk brand yang sudah berjalan dan ingin mengoptimalkan promosi.</p></div>
+          <ul><li>Audit &amp; riset</li><li>Creative direction</li><li>Channel strategy &amp; campaign playbook</li></ul>
+          
+        </div>
+        <div class="item">
+          <div><h4>Market Entry Accelerator</h4><p class="sub">Untuk brand baru, produk baru, atau ekspansi pasar.</p></div>
+          <ul><li>Seluruh cakupan Campaign Accelerator</li><li>Market intelligence</li><li>Target market &amp; launch roadmap</li></ul>
+          
+        </div>
+        <div class="item">
+          <div><h4>Brand Advisor</h4><p class="sub">Untuk owner yang butuh arahan dan evaluasi marketing berkala.</p></div>
+          <ul><li>Brand &amp; market assessment</li><li>KPI, reporting &amp; monthly advisory</li><li>Marketing direction</li></ul>
+          
+        </div>
+        <div class="item hot">
+          <div><span class="pick">Enterprise</span><h4>Fractional CBO</h4><p class="sub">Untuk bisnis yang membutuhkan keterlibatan strategis lebih intensif.</p></div>
+          <ul><li>Growth &amp; performance analysis</li><li>Campaign &amp; leadership review</li><li>4 meeting per bulan, arahan Ads &amp; SEM</li></ul>
+          
+        </div>
+        <p class="note">Mulai dengan Growth Diagnostic. Biayanya dikreditkan jika lanjut dalam 14 hari.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="growth">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker">03 · Digital &amp; Growth</p>
+        <h2>Website, Google, dan Ads</h2>
+        <p class="lead">Dari website dan Google Business Profile sampai iklan dan SEO, dikelola dalam satu alur.</p>
+      </div>
+      <div>
+        <div class="svc">
+          <div class="svc-head" id="website"><h3>Website Design &amp; Development</h3><p>Semua paket sudah termasuk konten AI dan SEO untuk 30 konten berbasis keyword.</p></div>
+          <div class="item">
+            <div><h4>Landing Page</h4><p class="sub">Untuk campaign &amp; lead generation.</p></div>
+            <ul><li>Desain UI/HTML &amp; copywriting</li><li>Mobile friendly + tombol WhatsApp</li><li>1 email bisnis custom</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>Company Profile</h4><p class="sub">Untuk kredibilitas perusahaan.</p></div>
+            <ul><li>Desain UI/HTML &amp; copywriting</li><li>Mobile friendly + tombol WhatsApp</li><li>Keamanan &amp; Google Analytics</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>E-Commerce</h4><p class="sub">Untuk penjualan produk secara online.</p></div>
+            <ul><li>Katalog custom + payment gateway</li><li>Mobile friendly + tombol WhatsApp</li><li>5 email bisnis, keamanan &amp; Analytics</li></ul>
+            
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-head" id="google-business"><h3>Google Business Profile &amp; Review Pro</h3><p>Bantu pelanggan menemukan, mempercayai, dan menghubungi bisnis Anda di Google.</p></div>
+          <div class="item">
+            <div><h4>Coba 1 bulan</h4><p class="sub">Untuk 1 outlet, mulai tanpa komitmen tahunan.</p></div>
+            <ul><li>Setup &amp; verifikasi profil</li><li>Optimasi Google Maps &amp; SEO lokal</li><li>Google Review management</li></ul>
+            
+          </div>
+          <div class="item hot">
+            <div><span class="pick">Hemat 50%</span><h4>Paket 1 tahun</h4><p class="sub">Untuk 1 outlet, sekali bayar.</p></div>
+            <ul><li>Semua layanan paket bulanan</li><li>Update &amp; laporan bulanan</li><li>Bonus kartu Cardi Loyal NFC/QR</li></ul>
+            
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-head" id="google-ads"><h3>Google Ads &amp; SEO</h3><p>Jangkau calon pelanggan yang sudah mencari produk atau layanan Anda.</p></div>
+          <div class="item">
+            <div><h4>Google Ads Management</h4><p class="sub">Traffic berbayar.</p></div>
+            <ul><li>Riset keyword &amp; strategi kampanye</li><li>Tracking klik WhatsApp / form</li><li>Optimasi iklan &amp; laporan bulanan</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>SEO Management</h4><p class="sub">SEO untuk 1 domain.</p></div>
+            <ul><li>30 artikel SEO + 30 desain cover</li><li>On-page SEO &amp; link building</li><li>Laporan performa SEO</li></ul>
+            
+          </div>
+          <div class="item hot">
+            <div><h4>Google Ads + SEO</h4><p class="sub">Paket gabungan.</p></div>
+            <ul><li>Seluruh cakupan Google Ads + SEO</li><li>Prioritas keyword lintas kampanye</li><li>Laporan iklan &amp; SEO terintegrasi</li></ul>
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-head" id="performance-ads"><h3>Meta &amp; TikTok Ads Management</h3><p>Budget iklan dibayar terpisah ke platform.</p></div>
+          <div class="item">
+            <div><h4>Basic</h4><p class="sub">Budget media Rp0–100 juta.</p></div>
+            <ul><li>Setup akun, riset &amp; targeting</li><li>Monitoring &amp; laporan bulanan</li></ul>
+          </div>
+          <div class="item hot">
+            <div><span class="pick">Rekomendasi</span><h4>Expert</h4><p class="sub">Budget media Rp100–300 juta.</p></div>
+            <ul><li>Copywriting &amp; desain termasuk</li><li>Tracking konversi / Meta Pixel</li><li>Retargeting &amp; laporan bulanan</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>Enterprise</h4><p class="sub">Budget media mulai Rp300 juta.</p></div>
+            <ul><li>Tracking, retargeting &amp; CPAS</li><li>Laporan setiap 2 minggu</li><li>Cakupan konten sesuai proposal</li></ul>
+            
+          </div>
+        </div>
+
+        <div class="svc">
+          <div class="svc-head" id="ecommerce"><h3>E-commerce Management Terintegrasi</h3><p>Design toko, admin marketplace, dan pengelolaan iklan dalam satu retainer.</p></div>
+          <div class="item">
+            <div><h4>1 Marketplace</h4><p class="sub">Shopee, Tokopedia, atau TikTok Shop.</p></div>
+            <ul><li>Dekorasi toko, banner &amp; thumbnail</li><li>Audit katalog, voucher &amp; bundling</li><li>Setup iklan toko &amp; laporan</li></ul>
+          </div>
+          <div class="item hot">
+            <div><h4>2 Marketplace</h4><p class="sub">Pengelolaan dua platform sekaligus.</p></div>
+            <ul><li>Semua layanan 1 marketplace</li><li>Monitoring traffic &amp; konversi</li></ul>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SALING MENGUATKAN -->
-  <section class="sec sec-white">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">{t('synergy.tag')}</span>
-        <h2>{t('synergy.title')}</h2>
+<section class="band-mist">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker">Integrated Growth Packages</p>
+        <h2>Dari kredibilitas digital sampai sales pipeline</h2>
+        <p class="lead">Budget iklan termasuk dalam paket. Volume konten adalah total per bulan.</p>
       </div>
-      <div class="grid g3">
-        <article class="card">
-          <div class="card-top"><span class="num">01</span></div>
-          <h3>{t('synergy.c1Title')}</h3>
-          <p>{t('synergy.c1Desc')}</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="num">02</span></div>
-          <h3>{t('synergy.c2Title')}</h3>
-          <p>{t('synergy.c2Desc')}</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><span class="num">03</span></div>
-          <h3>{t('synergy.c3Title')}</h3>
-          <p>{t('synergy.c3Desc')}</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOUNDER PROFILE -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="split" style="align-items:center; gap: 48px;">
-        <div class="founder-photo-wrap" style="position:relative; max-width:380px; width:100%; border-radius:20px; overflow:hidden; box-shadow:0 20px 40px -15px rgba(10,22,51,0.12); border:1px solid var(--line);">
-          <img
-            src="/deo-cardi.jpg"
-            alt="Deo Cardi Nathanael - Founder Cardi"
-            width="380"
-            height="460"
-            style="width:100%; height:auto; display:block; object-fit:cover;"
-            loading="lazy"
-          />
+      <div>
+        <div class="pack">
+          <article>
+            <h4>New Star</h4>
+            
+            <span class="unit">per bulan · min. 6 bulan · budget iklan termasuk</span>
+            <ul>
+              <li>10 konten: 5 video + 5 desain</li>
+              <li>B2B: LinkedIn, GBP, website &amp; 30 keyword</li>
+              <li>B2C: IG, TikTok, FB, 5 KOL, Aspri 1 grup</li>
+              <li>Laporan bulanan</li>
+            </ul>
+          </article>
+          <article class="hot">
+            <span class="pick">Rekomendasi</span>
+            <h4>Rising Star</h4>
+            
+            <span class="unit">per bulan · min. 3 bulan · budget iklan termasuk</span>
+            <ul>
+              <li>15 konten: 8 video + 7 desain</li>
+              <li>B2B: 45 keyword, 1 landing page quotation, 50 prospek</li>
+              <li>B2C: 1 marketplace (10 SKU), 10 KOL, retargeting</li>
+              <li>Laporan inquiry &amp; penjualan</li>
+            </ul>
+          </article>
+          <article>
+            <h4>Super Star</h4>
+            
+            <span class="unit">per bulan · min. 3 bulan · budget iklan termasuk</span>
+            <ul>
+              <li>20 konten: 10 video + 10 desain</li>
+              <li>B2B: 60 keyword, 100 prospek, review mingguan</li>
+              <li>B2C: 2 marketplace (20 SKU), 20 KOL</li>
+              <li>Account Manager khusus</li>
+            </ul>
+          </article>
         </div>
-        <div class="prose">
-          <span class="eyebrow">{t('founder.tag')}</span>
-          <h2 style="font-size:clamp(28px, 3.5vw, 36px); color:var(--ink); margin: 8px 0 16px;">{t('founder.name')}</h2>
-          <p style="font-size: 16px; line-height: 1.6; color: var(--body); margin-bottom: 16px;">{t('founder.bio')}</p>
-          <p style="font-size: 17px; line-height: 1.5; margin-bottom: 24px;"><strong style="color:var(--ink)">"{t('founder.quote')}"</strong></p>
-          <a href={translatePath('/deo-cardi-nathanael-profile/')} class="btn ghost" style="display:inline-flex; align-items:center; gap:8px;">{t('founder.btn')}</a>
+        <p class="note">Paket B2C Rising Star dan Super Star tersedia. Live Shopping dan eksekusi KOL dihitung terpisah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="konten">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker">04 · Konten &amp; Live</p>
+        <h2>Video, short drama, dan live shopping</h2>
+        <p class="lead">Konten pendek untuk B2B dan B2C, didistribusikan lewat TikTok, Instagram Reels, dan YouTube Shorts.</p>
+      </div>
+      <div>
+        <div class="svc">
+          <div class="svc-head" id="social-media"><h3>Social Media Full Video</h3><p>Strategi, produksi video, publikasi, dan evaluasi bulanan.</p></div>
+          <div class="item">
+            <div><h4>Starter</h4><p class="sub">B2B presence / B2C maintenance.</p></div>
+            <ul><li>8 video per bulan, 2 platform</li><li>1 sesi produksi</li><li>Ads Management tersedia</li></ul>
+            
+          </div>
+          <div class="item hot">
+            <div><span class="pick">Rekomendasi</span><h4>Growth</h4><p class="sub">B2B authority / B2C growth.</p></div>
+            <ul><li>12 video per bulan, 3 platform</li><li>2 sesi produksi, 1 talent standar</li><li>Ads Management tersedia</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>Performance</h4><p class="sub">B2B lead / B2C sales activation.</p></div>
+            <ul><li>20 video per bulan, 4 platform</li><li>3 sesi produksi, creative campaign</li><li>Ads Management tersedia</li></ul>
+            
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PRODUK (SCROLL FLOW - EKOSISTEM BISNIS TERPADU) -->
-  <ScrollFlowSection lang={lang} />
-
-  <!-- SOLUSI -->
-  <section class="solusi" id="solusi">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">{t('sol.tag')}</div>
-        <h2 class="h2">{t('sol.title')}</h2>
-        <p class="sub">{t('sol.sub')}</p>
-      </div>
-      <div class="solGrid">
-        <div class="scard">
-          <div class="ic" style="background:#E7EDFF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="#1e4fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
-            </svg></div>
-          <h3>{t('sol.c1Title')}</h3>
-          <p>{t('sol.c1Desc')}</p>
+        <div class="svc">
+          <div class="svc-head" id="short-drama"><h3>Branded Short Drama</h3><p>Promosi brand lewat cerita, karakter, dan product placement.</p></div>
+          <div class="item">
+            <div><h4>Single Drama</h4><p class="sub">Cerita mandiri untuk satu produk atau promo, 1 episode.</p></div>
+            <ul><li>Hingga 2 talent non-KOL</li><li>1 lokasi, 1 hari shooting</li></ul>
+            
+          </div>
+          <div class="item hot">
+            <div><span class="pick">Kampanye</span><h4>Mini Series</h4><p class="sub">Cerita bersambung, 3 episode.</p></div>
+            <ul><li>Hingga 3 talent non-KOL</li><li>1–2 lokasi, 2 hari shooting</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>Brand Series</h4><p class="sub">Serial dengan karakter dan konflik, 6 episode.</p></div>
+            <ul><li>Hingga 4 talent non-KOL</li><li>Hingga 3 lokasi, 3 hari shooting</li></ul>
+            
+          </div>
         </div>
-        <div class="scard">
-          <div class="ic" style="background:#E3F6EF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="#00A87E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 17l6-6 4 4 8-8M21 7v6h-6" />
-            </svg></div>
-          <h3>{t('sol.c2Title')}</h3>
-          <p>{t('sol.c2Desc')}</p>
+        <p class="note">Termasuk konsep, script, product placement, shooting, editing, dan 1 versi vertikal 9:16 per episode. Lokasi khusus, talent premium, dan distribusi dihitung terpisah.</p>
+
+        <div class="svc">
+          <div class="svc-head" id="live-shopping"><h3>Live Shopping Management</h3><p>TikTok LIVE dan Shopee Live, dikelola per platform.</p></div>
+          <div class="item">
+            <div><h4>Basic</h4><p class="sub">90 jam per bulan.</p></div>
+            <ul><li>Pengalaman host min. 3 bulan</li><li>Relations Manager &amp; perlengkapan</li></ul>
+            
+          </div>
+          <div class="item hot">
+            <div><span class="pick">Rekomendasi</span><h4>Premium</h4><p class="sub">170 jam per bulan.</p></div>
+            <ul><li>Pengalaman host min. 9 bulan</li><li>Optimasi live &amp; marketplace</li><li>Usulan kontrak min. 6 bulan</li></ul>
+            
+          </div>
+          <div class="item">
+            <div><h4>Premium TikTok + Shopee</h4><p class="sub">340 jam per bulan total.</p></div>
+            <ul><li>Campaign &amp; pengecekan akun</li><li>Usulan bagi hasil 5%, basis disepakati</li></ul>
+            
+          </div>
         </div>
-        <div class="scard">
-          <div class="ic" style="background:#F1E7FF"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="#8B3DFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
-            </svg></div>
-          <h3>{t('sol.c3Title')}</h3>
-          <p>{t('sol.c3Desc')}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+        <p class="note">Live content &amp; ads tersedia dengan opsi mobile atau kamera 4K. Budget ads dibayar terpisah.</p>
 
-  <!-- STATS -->
-  <section class="stats">
-    <div class="wrap statGrid">
-      <div class="stat"><b>10<em>+</em></b><span>tahun pengalaman branding &amp; digital</span></div>
-      <div class="stat"><b>19<em>+</em></b><span>klien aktif lintas industri</span></div>
-      <div class="stat"><b>37</b><span>talenta dalam satu tim eksekusi</span></div>
-      <div class="stat"><b>24<em>/7</em></b><span>AI bekerja tanpa henti</span></div>
-    </div>
-  </section>
-
-  <!-- HARGA -->
-  <section id="harga" class="sec" style="background: var(--soft);">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">{t('pri.tag')}</div>
-        <h2 class="h2">{t('pri.title')}</h2>
-        <p class="sub">{t('pri.sub')}</p>
-      </div>
-
-      <div class="grid g4" style="margin-top: 40px;">
-        <!-- Cardi Branding -->
-        <article class="pcard" style="border-color: #FCD6D3; box-shadow: 0 12px 30px -10px rgba(255,59,48,.08);">
-          <div class="lock" style="display:flex; align-items:center; gap:10px;">
-            <img src="/logos/marks/mark-branding.png" alt="Cardi Branding" style="width:36px; height:36px; object-fit:contain;" />
-            <div class="tx"><small>cardi</small><b>branding</b></div>
+        <div class="svc">
+          <div class="svc-head" id="cardix-media"><h3>CardiX · Produksi &amp; Media</h3><p>Paid promote, game, dan karakter AI milik brand.</p></div>
+          <div class="item">
+            <div id="cardix-foodinhands"><h4>Paid Promote Foodinhands</h4><p class="sub">Foto/video dari brand, Reels atau feed.</p></div>
+            <ul><li>Paket 3 post dan 5 post tersedia</li><li>Bonus Invite Collab + 1 artikel SEO</li></ul>
+            
           </div>
-          <h3 style="margin-top: 10px;">Cardi Branding</h3>
-          <p>{t('eco.s1Desc')}</p>
-          <div style="margin: 18px 0 8px;">
-            <small style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.06em;">{t('pri.modelLabel')} · {t('eco.s1Model')}</small>
-            <span style="font-size:26px; font-weight:800; color:var(--ink); letter-spacing:-.02em;">{t('eco.s1Hook')}</span>
+          <div class="item">
+            <div id="cardix-games"><h4>Mini Game &amp; Brand Gamification</h4><p class="sub">Mobile Android &amp; iOS, mekanisme 2D, leaderboard.</p></div>
+            <ul><li>Mid-level</li><li>Enterprise / multiplayer</li></ul>
+            
           </div>
-          <a class="btn" href="https://branding.cardinusantara.com/" target="_blank" rel="noopener noreferrer" style="justify-content:center; background:#fb3202">{t('pri.brandingBtn')}</a>
-        </article>
-
-        <!-- Cardi Nusantara -->
-        <article class="pcard" style="border-color: #D0D4DC; box-shadow: 0 12px 30px -10px rgba(10,22,51,.08);">
-          <div class="lock" style="display:flex; align-items:center; gap:10px;">
-            <img src="/logos/marks/mark-nusantara.png" alt="Cardi Nusantara" style="width:36px; height:36px; object-fit:contain;" />
-            <div class="tx"><small>cardi</small><b>nusantara</b></div>
+          <div class="item">
+            <div id="cardix-ai"><h4>Karakter AI &amp; Retainer Konten</h4><p class="sub">Persona, visual konsisten, dan produksi konten AI.</p></div>
+            <ul><li>Setup karakter</li><li>Retainer konten AI per bulan</li></ul>
+            
           </div>
-          <h3 style="margin-top: 10px;">Cardi Nusantara</h3>
-          <p>{t('pri.nusantaraCardDesc')}</p>
-          <div style="margin: 18px 0 8px;">
-            <small style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.06em;">{t('pri.modelLabel')} · {t('eco.s2Model')}</small>
-            <span style="font-size:26px; font-weight:800; color:var(--ink); letter-spacing:-.02em;">{t('eco.s2Hook')}</span>
-          </div>
-          <a class="btn" href="https://cardinusantara.com/" target="_blank" rel="noopener noreferrer" style="justify-content:center; background:#0A1633">{t('pri.gtmBtn')}</a>
-        </article>
-
-        <!-- Cardi Digital -->
-        <article class="pcard" style="border-color: #F8D3D0; box-shadow: 0 12px 30px -10px rgba(198,26,9,.08);">
-          <div class="lock" style="display:flex; align-items:center; gap:10px;">
-            <img src="/logos/marks/mark-digital.png" alt="Cardi Digital" style="width:36px; height:36px; object-fit:contain;" />
-            <div class="tx"><small>cardi</small><b>digital</b></div>
-          </div>
-          <h3 style="margin-top: 10px;">Cardi Digital</h3>
-          <p>{t('eco.s3Desc')}</p>
-          <div style="margin: 18px 0 8px;">
-            <small style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.06em;">{t('pri.modelLabel')} · {t('eco.s3Model')}</small>
-            <span style="font-size:26px; font-weight:800; color:var(--ink); letter-spacing:-.02em;">{t('eco.s3Hook')}</span>
-          </div>
-          <a class="btn" href="https://digital.cardinusantara.com/" target="_blank" rel="noopener noreferrer" style="justify-content:center; background:#c42025">{t('pri.digitalBtn')}</a>
-        </article>
-
-        <!-- Cardi Agent -->
-        <article class="pcard" style="border-color: #1e4fff; box-shadow: 0 12px 30px -10px rgba(30,79,255,.15);">
-          <div class="lock" style="display:flex; align-items:center; gap:10px;">
-            <img src="/logos/marks/mark-agent.png" alt="Cardi Agent" style="width:36px; height:36px; object-fit:contain;" />
-            <div class="tx"><small>cardi</small><b>agent</b></div>
-          </div>
-          <h3 style="margin-top: 10px;">Cardi Agent</h3>
-          <p>{t('pri.agentCardDesc')}</p>
-          <div style="margin: 18px 0 8px;">
-            <small style="display:block; font-size:11.5px; font-weight:700; color:var(--muted); letter-spacing:.06em;">{t('pri.modelLabel')} · {t('eco.s4Model')}</small>
-            <span style="font-size:26px; font-weight:800; color:var(--ink); letter-spacing:-.02em;">{t('eco.s4Hook')}</span>
-          </div>
-          <a class="btn" href="https://aiagent.cardi.co.id/" target="_blank" rel="noopener noreferrer" style="justify-content:center; background:#1e4fff">{t('pri.ipoBtn')}</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIAL MARQUEE -->
-  <section class="testi" id="testimoni">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow">{t('test.tag')}</div>
-        <h2 class="h2">{t('test.title')}</h2>
-        <p class="sub">{t('test.sub')}</p>
-      </div>
-    </div>
-
-    <div class="testi-marquee" aria-label="Testimonials">
-      <div class="testi-track">
-        <!-- SET 1 -->
-        <article class="testi-card">
-          <div class="testi-product" style="color:#fb3202">{t('test.t1Product')}</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <blockquote>{t('test.t1Quote')}</blockquote>
-          <div class="testi-who">{t('test.t1Who')}</div>
-        </article>
-        <article class="testi-card">
-          <div class="testi-product" style="color:#0A1633">{t('test.t2Product')}</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <blockquote>{t('test.t2Quote')}</blockquote>
-          <div class="testi-who">{t('test.t2Who')}</div>
-        </article>
-        <article class="testi-card">
-          <div class="testi-product" style="color:#c42025">{t('test.t3Product')}</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <blockquote>{t('test.t3Quote')}</blockquote>
-          <div class="testi-who">{t('test.t3Who')}</div>
-        </article>
-        <article class="testi-card">
-          <div class="testi-product" style="color:#1e4fff">{t('test.t4Product')}</div>
-          <div class="stars" aria-hidden="true">★★★★★</div>
-          <blockquote>{t('test.t4Quote')}</blockquote>
-          <div class="testi-who">{t('test.t4Who')}</div>
-        </article>
-
-        <!-- SET 2 (duplicate for seamless loop) -->
-        <article class="testi-card" aria-hidden="true">
-          <div class="testi-product" style="color:#fb3202">{t('test.t1Product')}</div>
-          <div class="stars">★★★★★</div>
-          <blockquote>{t('test.t1Quote')}</blockquote>
-          <div class="testi-who">{t('test.t1Who')}</div>
-        </article>
-        <article class="testi-card" aria-hidden="true">
-          <div class="testi-product" style="color:#0A1633">{t('test.t2Product')}</div>
-          <div class="stars">★★★★★</div>
-          <blockquote>{t('test.t2Quote')}</blockquote>
-          <div class="testi-who">{t('test.t2Who')}</div>
-        </article>
-        <article class="testi-card" aria-hidden="true">
-          <div class="testi-product" style="color:#c42025">{t('test.t3Product')}</div>
-          <div class="stars">★★★★★</div>
-          <blockquote>{t('test.t3Quote')}</blockquote>
-          <div class="testi-who">{t('test.t3Who')}</div>
-        </article>
-        <article class="testi-card" aria-hidden="true">
-          <div class="testi-product" style="color:#1e4fff">{t('test.t4Product')}</div>
-          <div class="stars">★★★★★</div>
-          <blockquote>{t('test.t4Quote')}</blockquote>
-          <div class="testi-who">{t('test.t4Who')}</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA BAND -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="cta-band">
-        <div>
-          <h2>{t('cta.newTitle')}</h2>
-          <p>{t('cta.newDesc')}</p>
-        </div>
-        <div class="btns">
-          <a class="btn btn-light" href="https://wa.me/6281289895646?text=Halo%20Cardi%2C%20saya%20ingin%20konsultasi%20soal%20bisnis%20saya." target="_blank" rel="noopener noreferrer">{t('cta.newBtn')}</a>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FOOTER -->
+<section id="agent" class="band-navy">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker" style="color:var(--blue-hi)">05 · Cardi Agent AI</p>
+        <h2>AI berbahasa Indonesia untuk tim, pelanggan, dan sales</h2>
+        <p class="lead" style="color:#C9D6EA">Dari rapat, pengingat tugas, loyalty, sampai CRM WhatsApp. Ada juga sistem custom sesuai SOP Anda.</p>
+      </div>
+      <div>
+        <div class="agent">
+          <article id="agent-mom">
+            <h4>MoM</h4><p class="who">AI Meeting Assistant</p>
+            <p>Transkrip, ringkasan keputusan, dan action items otomatis.</p>
+            <ul><li>Quick</li><li>Standard</li><li>Bulk</li><li>Enterprise: sesuai kebutuhan</li></ul>
+          </article>
+          <article id="agent-aspri">
+            <h4>Aspri</h4><p class="who">AI Personal Assistant</p>
+            <p>Asisten AI di WhatsApp untuk reminder, follow-up, dan rekap progres.</p>
+            <ul><li>Grup</li><li>Nomor sendiri</li><li>Enterprise: tim lebih dari 50 sales</li></ul>
+          </article>
+          <article id="agent-loyal">
+            <h4>Loyal</h4><p class="who">Digital Loyalty &amp; Rewards</p>
+            <p>Stempel, poin member, voucher, dan kartu Google Review NFC + QR.</p>
+            <ul><li>Pro, 1 outlet</li><li>Bisnis, hingga 5 outlet</li><li>Custom: outlet tanpa batas</li></ul>
+          </article>
+          <article id="agent-askoo">
+            <h4>Askoo</h4><p class="who">CRM &amp; WhatsApp Business</p>
+            <p>Inbox omnichannel, pipeline, follow-up, dan WhatsApp automation.</p>
+            <ul><li>3 pengguna</li><li>3.000 kontak, chatbot, broadcast</li><li>Click-to-WA Ads tracking</li></ul>
+          </article>
+        </div>
+        <div class="trial">
+          <div><b>Free trial 14 hari</b><br><span>Coba produk Cardi Agent AI untuk bisnis Anda.</span></div>
+          <a class="btn btn-blue" href="https://aiagent.cardi.co.id">aiagent.cardi.co.id <span class="arrow">→</span></a>
+        </div>
+        <p class="note" id="agent-custom" style="color:#AFC2DB">Custom AI, IT &amp; SaaS: Custom AI Agent, workflow automation, custom SaaS &amp; apps, dan system integration (ERP, API, private cloud). Harga kustom sesuai scope.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap founder">
+    <div>
+      <p class="kicker">06 · Founder</p>
+      <h2>Deo Cardi Nathanael</h2>
+      <p class="role">Founder &amp; Creative Director, Cardi</p>
+      <p class="lead">Pengusaha, brand builder, dan mentor. Berawal dari dunia teknologi, kini menghubungkan strategi brand, marketing, sales, dan AI.</p>
+      <div class="figs">
+        <div><b class="lp-num">10+</b><span>Tahun pengalaman</span></div>
+        <div><b class="lp-num">30+</b><span>Brand dikembangkan</span></div>
+        <div><b class="lp-num">2.000+</b><span>Kreator F&amp;B</span></div>
+        <div><b class="lp-num">30.000+</b><span>Database brand F&amp;B</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="caps">
+        <div class="cap"><b>Brand Development &amp; Positioning</b><span>Identitas, positioning &amp; brand strategy</span></div>
+        <div class="cap"><b>Integrated Marketing &amp; Campaigns</b><span>Konten, iklan, dan aktivasi lintas kanal</span></div>
+        <div class="cap"><b>KOL &amp; Community Engagement</b><span>Kolaborasi kreator dan komunitas</span></div>
+        <div class="cap"><b>Business Growth &amp; Technology</b><span>Pengembangan bisnis &amp; sistem AI</span></div>
+      </div>
+      <p class="kicker" style="margin-top:32px">Selected brands</p>
+      <div class="brands">
+        <span>Kopi Lain Hati</span><span>Street Boba</span><span>MamaKoko</span><span>Gudbite</span><span>Republic Padel</span><span>Tea N Tales</span><span>Surya Painting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portofolio" class="band-mist">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-head">
+        <p class="kicker">Klien &amp; hasil</p>
+        <h2>Dipercaya lintas industri</h2>
+        <p class="lead">Fashion, beauty, corporate &amp; FMCG, F&amp;B, startup &amp; pemerintah, dan lifestyle.</p>
+      </div>
+      <div>
+        <div class="clients" aria-label="Contoh klien">
+          <span>Sumimo</span><span>Infinix</span><span>ABC</span><span>GrabFood</span><span>Heineken</span><span>DanDan</span><span>TrueEve</span><span>Sorex</span><span>DR.SHIELD</span><span>Latezza</span><span>Mandiri</span><span>GoTo</span><span>Chileco</span><span>Chopstix</span><span>SAE</span>
+        </div>
+        <div class="cases">
+          <div class="case"><b class="lp-num">Rp453 M+</b><span>Omzet dikelola selama 12 bulan terakhir.</span></div>
+          <div class="case"><b class="lp-num">160rb+</b><span>Pcs Gudbite terjual dalam 30 menit, 1 minggu sebelum launch.</span></div>
+          <div class="case"><b class="lp-num">10rb+</b><span>Pesanan Shopee Mall untuk Sumimo, data historis.</span></div>
+        </div>
+        <p class="note">Angka hasil berasal dari laporan internal dan portofolio historis. Hasil tiap brand dapat berbeda dan tidak dijamin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paket" class="band-mist">
+  <div class="wrap">
+    <div class="split-head" style="max-width:720px">
+      <p class="kicker">07 · Bangun paket Anda</p>
+      <h2>Pilih layanan, lihat estimasi, lalu kirim ke WhatsApp</h2>
+      <p class="lead">Tandai layanan yang Anda butuhkan. Estimasi di kanan hanya gambaran awal. Harga final mengikuti proposal.</p>
+    </div>
+    <div class="cfg">
+      <div>
+        <div class="cfg-group">
+          <h3>Sekali bayar / per proyek</h3>
+          <div class="cfg-grid">
+            
+            <label class="opt"><input type="checkbox" id="o-camp" data-name="Campaign Accelerator" data-price="35000000" data-unit="sekali"><span class="idx">STRATEGI</span><b>Campaign Accelerator</b><small>Playbook dan arah kanal campaign</small><span class="pp">Rp 35.000.000<span>/ proyek</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-lp" data-name="Landing Page" data-price="5000000" data-unit="sekali"><span class="idx">WEBSITE</span><b>Landing Page</b><small>Untuk campaign dan lead generation</small><span class="pp">Rp 5.000.000<span>/ proyek</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-cp" data-name="Company Profile" data-price="10000000" data-unit="sekali"><span class="idx">WEBSITE</span><b>Company Profile</b><small>Harga mulai dari, untuk kredibilitas perusahaan</small><span class="pp">Rp 10.000.000<span>/ proyek</span></span></label>
+          </div>
+        </div>
+        <div class="cfg-group">
+          <h3>Per bulan</h3>
+          <div class="cfg-grid">
+            <label class="opt"><input type="checkbox" id="o-gads" data-name="Google Ads Management" data-price="3000000" data-unit="bulan"><span class="idx">GOOGLE</span><b>Google Ads</b><small>Traffic berbayar dan laporan bulanan</small><span class="pp">Rp 3.000.000<span>/ bulan</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-seo" data-name="SEO Management" data-price="7000000" data-unit="bulan"><span class="idx">GOOGLE</span><b>SEO Management</b><small>30 artikel dan 30 desain cover</small><span class="pp">Rp 7.000.000<span>/ bulan</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-soc" data-name="Social Media Growth" data-price="12500000" data-unit="bulan"><span class="idx">KONTEN</span><b>Social Media Growth</b><small>12 video per bulan, 3 platform</small><span class="pp">Rp 12.500.000<span>/ bulan</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-ads" data-name="Meta & TikTok Ads Expert" data-price="10000000" data-unit="bulan"><span class="idx">ADS</span><b>Meta &amp; TikTok Ads</b><small>Budget media Rp100–300 juta, per platform</small><span class="pp">Rp 10.000.000<span>/ bulan</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-mom" data-name="MoM Standard" data-price="179000" data-unit="bulan"><span class="idx">CARDI AGENT</span><b>MoM Standard</b><small>Transkrip dan ringkasan rapat</small><span class="pp">Rp 179.000<span>/ bulan</span></span></label>
+            <label class="opt"><input type="checkbox" id="o-askoo" data-name="Askoo CRM" data-price="999000" data-unit="bulan"><span class="idx">CARDI AGENT</span><b>Askoo CRM</b><small>3 pengguna, WhatsApp automation</small><span class="pp">Rp 999.000<span>/ bulan</span></span></label>
+          </div>
+        </div>
+        <div class="cfg-group">
+          <h3>Per tahun</h3>
+          <div class="cfg-grid">
+            <label class="opt"><input type="checkbox" id="o-gbp" data-name="Google Business Profile 1 tahun" data-price="12000000" data-unit="tahun"><span class="idx">GOOGLE</span><b>GBP &amp; Review Pro</b><small>1 outlet, sekali bayar, bonus kartu NFC</small><span class="pp">Rp 12.000.000<span>/ tahun</span></span></label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="summary" aria-live="polite" aria-label="Ringkasan paket">
+        <p class="kicker">Ringkasan</p>
+        <h3>Layanan yang Anda pilih</h3>
+        <ul class="sum-list" id="sum-list"><li class="sum-empty">Belum ada layanan dipilih</li></ul>
+        <div class="sum-tot" id="sum-tot"></div>
+        <a class="btn btn-blue" id="wa-btn" href="https://wa.me/6281289895646?text=Halo%20Cardi%2C%20saya%20ingin%20konsultasi%20paket%20layanan.">WhatsApp sekarang <span class="arrow">→</span></a>
+        <p class="fine">Total dijumlahkan per periode yang sama. Belum termasuk pajak, budget iklan, dan biaya pihak ketiga.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="kontak">
+  <svg class="final-mark" viewBox="0 0 40 40" aria-hidden="true">
+    <g fill="#fff">
+      <ellipse cx="20" cy="9" rx="5" ry="9"/><ellipse cx="20" cy="31" rx="5" ry="9"/>
+      <ellipse cx="9" cy="20" rx="9" ry="5"/><ellipse cx="31" cy="20" rx="9" ry="5"/>
+      <ellipse cx="11.5" cy="11.5" rx="5" ry="9" transform="rotate(-45 11.5 11.5)"/>
+      <ellipse cx="28.5" cy="28.5" rx="5" ry="9" transform="rotate(-45 28.5 28.5)"/>
+      <ellipse cx="28.5" cy="11.5" rx="5" ry="9" transform="rotate(45 28.5 11.5)"/>
+      <ellipse cx="11.5" cy="28.5" rx="5" ry="9" transform="rotate(45 11.5 28.5)"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h2>Let's grow together.</h2>
+    <p class="lead">Mulai dengan Brand Check Up gratis. Cek posisi brand Anda, temukan prioritas, lalu pilih solusi yang sesuai.</p>
+    <div class="cta">
+      <a class="btn btn-blue" href={translatePath("/cek-brand/")}>Cek brand gratis <span class="arrow">→</span></a>
+      <a class="btn btn-line" href="https://wa.me/6281289895646">WhatsApp 0812 8989 5646</a>
+    </div>
+    <div class="contact">
+      <span>Instagram <a href="https://instagram.com/cardi.co.id">@cardi.co.id</a></span>
+      <span>Jakarta · PT Digital Cardi Nusantara</span>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <!-- FOOTER (lama, dipertahankan) -->
   <Footer lang={lang} />
 </Layout>
+
+<style>
+/* Rencana desain: editorial. Hero navy penuh dengan tipografi besar; layanan disusun sebagai
+   baris harga bergaris tipis di kolom kiri-kanan; satu warna aksen biru, emas hanya untuk penanda rekomendasi. */
+.lp27{
+  --ink:#0B1B33;
+  --navy:#0F2A4D;
+  --blue:#0A5CA8;
+  --blue-hi:#5FA8F0;
+  --paper:#FFFFFF;
+  --mist:#F0F4FA;
+  --rule:#D6DFEB;
+  --muted:#4F6078;
+  --gold:#F2B233;
+  --display:"Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+.lp27,.lp27 *{box-sizing:border-box}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.lead{color:var(--muted);font-size:18px;max-width:58ch}
+.lp-num{font-variant-numeric:tabular-nums}
+section{padding:96px 0}
+.band-navy{background:var(--navy);color:#fff}
+.band-mist{background:var(--mist)}
+.split{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start}
+.split-head h2{font-size:clamp(32px,4vw,48px);margin-top:14px}
+.split-head .lead{margin-top:16px;font-size:16px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* Navigasi */
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:24px;color:var(--navy);text-decoration:none;letter-spacing:-.02em}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:600}
+.nav ul a{text-decoration:none;color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:4px;font-weight:700;font-size:15px;text-decoration:none;transition:background .15s ease,color .15s ease}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#084B8A}
+.btn-line{border:1px solid currentColor;color:inherit;background:transparent}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+.btn-sm{padding:10px 16px;font-size:14px}
+.arrow{font-family:var(--display)}
+@media (max-width:920px){.nav ul{display:none}}
+
+/* Hero */
+.lp-hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:110px 0 0}
+.lp-hero-mark{position:absolute;right:-180px;top:-120px;width:720px;height:720px;opacity:.09;pointer-events:none}
+.lp-hero h1{font-size:clamp(52px,8.4vw,112px);font-weight:800;letter-spacing:-.035em;line-height:.95;max-width:12ch}
+.lp-hero h1 em{font-style:normal;color:var(--blue-hi)}
+.lp-hero-sub{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:44px}
+.lp-hero-sub p{font-size:20px;color:#C9D6EA;max-width:46ch}
+.lp-hero-sub .tag{display:block;margin-top:14px;font-weight:700;color:#fff;font-size:16px}
+.lp-hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.lp-strip{margin-top:88px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:repeat(4,1fr)}
+.lp-strip div{padding:28px 24px 34px 0}
+.lp-strip div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.16)}
+.lp-strip b{display:block;font-family:var(--display);font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.02em}
+.lp-strip span{font-size:14px;color:#AFC2DB}
+@media (max-width:920px){.split{grid-template-columns:1fr;gap:28px}.lp-hero-sub{grid-template-columns:1fr}.lp-strip{grid-template-columns:1fr 1fr}.lp-strip div:nth-child(3){border-left:0;padding-left:0}}
+
+/* Ekosistem */
+.eco{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.eco article{padding:32px 28px 8px 0}
+.eco article+article{padding-left:28px;border-left:1px solid var(--rule)}
+.eco .idx{font-family:var(--display);font-size:14px;font-weight:700;color:var(--blue)}
+.eco h3{font-size:34px;margin-top:18px}
+.eco .role{display:block;margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eco ul{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;color:var(--muted)}
+.eco ul li::before{content:"";display:inline-block;width:14px;height:2px;background:var(--blue);margin-right:10px;vertical-align:middle}
+.eco .go{display:inline-block;margin-top:24px;font-weight:700;font-size:14px;color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue);padding-bottom:2px}
+@media (max-width:920px){.eco{grid-template-columns:1fr}.eco article,.eco article+article{padding:28px 0;border-left:0;border-bottom:1px solid var(--rule)}}
+
+/* Alur */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s}
+.flow div{position:relative;padding:34px 22px 0 0}
+.flow div::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--rule)}
+.flow div:nth-child(4)::before{background:var(--blue)}
+.flow div:nth-child(3)::before{background:#2C78C2}
+.flow div:nth-child(2)::before{background:#6A9BD6}
+.flow b{display:block;font-family:var(--display);font-size:30px;margin-top:4px}
+.flow em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.flow p{margin-top:12px;font-size:15px;color:var(--muted);max-width:28ch}
+@media (max-width:920px){.flow{grid-template-columns:1fr 1fr;gap:36px 24px}}
+@media (max-width:540px){.flow{grid-template-columns:1fr}}
+
+/* Baris layanan */
+.svc{margin-top:56px}
+.svc:first-of-type{margin-top:0}
+.svc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.svc-head h3{font-size:26px}
+.svc-head p{font-size:15px;color:var(--muted)}
+.item{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 210px;gap:28px;padding:26px 0;border-bottom:1px solid var(--rule);align-items:start}
+.item h4{font-size:21px}
+.item .sub{margin-top:6px;font-size:14px;color:var(--muted)}
+.item ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.item ul li::before{content:"—";color:var(--blue);margin-right:8px}
+.item .price{text-align:right}
+.item .price b{display:block;font-family:var(--display);font-size:30px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
+.item .price span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.item.hot .price b{color:var(--blue)}
+.pick{display:inline-block;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:4px 8px}
+.note{margin-top:18px;font-size:13px;color:var(--muted);max-width:90ch}
+@media (max-width:920px){.item{grid-template-columns:1fr;gap:12px}.item .price{text-align:left}}
+
+.cek{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:28px 32px;background:var(--navy);color:#fff;margin-bottom:12px}
+.cek h3{font-size:30px;margin-top:8px}
+.cek p{color:#C9D6EA;font-size:15px;margin-top:10px;max-width:52ch}
+.cek .btn-blue{background:#fff;color:var(--navy)}
+.cek .btn-blue:hover{background:#E8F0FA}
+.item:not(:has(.price)){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+
+/* Paket integrasi */
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.pack article{padding:34px 28px;display:flex;flex-direction:column;gap:12px}
+.pack article+article{border-left:1px solid var(--rule)}
+.pack h4{font-size:28px}
+.pack .price{font-family:var(--display);font-size:44px;font-weight:700;letter-spacing:-.03em;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1}
+.pack .unit{font-size:13px;color:var(--muted)}
+.pack ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted);flex:1}
+.pack ul li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--blue);margin-right:10px;vertical-align:middle}
+.pack article.hot{background:var(--navy);color:#fff}
+.pack article.hot .price{color:#fff}
+.pack article.hot .unit,.pack article.hot ul{color:#C9D6EA}
+.pack article.hot ul li::before{background:var(--gold)}
+@media (max-width:920px){.pack{grid-template-columns:1fr}.pack article+article{border-left:0;border-top:1px solid var(--rule)}}
+
+/* Agent */
+.agent{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid rgba(255,255,255,.2)}
+.agent article{padding:34px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.agent article:nth-child(odd){padding-right:36px}
+.agent article:nth-child(even){padding-left:36px;border-left:1px solid rgba(255,255,255,.2)}
+.agent h4{font-size:30px}
+.agent .who{font-size:14px;color:#AFC2DB;margin-top:6px}
+.agent p{margin-top:14px;color:#C9D6EA;font-size:15px}
+.agent ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:#E6EEF8}
+.agent ul li::before{content:"";display:inline-block;width:14px;height:2px;background:var(--gold);margin-right:10px;vertical-align:middle}
+.trial{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:40px;padding:28px 32px;background:var(--gold);color:var(--ink)}
+.trial b{font-family:var(--display);font-size:32px;letter-spacing:-.02em}
+.trial span{font-size:15px}
+.trial .btn-blue{background:var(--ink)}
+.trial .btn-blue:hover{background:#000}
+@media (max-width:920px){.agent{grid-template-columns:1fr}.agent article:nth-child(n){padding:28px 0;border-left:0}}
+
+/* Founder */
+.founder{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.founder h2{font-size:clamp(40px,5vw,64px);margin-top:14px}
+.founder .role{font-weight:700;color:var(--blue);margin-top:10px}
+.founder .lead{margin-top:22px}
+.figs{display:grid;grid-template-columns:1fr 1fr;margin-top:36px;border-top:1px solid var(--ink)}
+.figs div{padding:20px 0;border-bottom:1px solid var(--rule)}
+.figs div:nth-child(odd){padding-right:20px}
+.figs div:nth-child(even){padding-left:20px;border-left:1px solid var(--rule)}
+.figs b{display:block;font-family:var(--display);font-size:42px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--muted)}
+.caps{display:grid;gap:0;border-top:1px solid var(--rule)}
+.cap{padding:20px 0;border-bottom:1px solid var(--rule);display:grid;gap:4px}
+.cap b{font-family:var(--display);font-size:20px}
+.cap span{font-size:15px;color:var(--muted)}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.brands span{font-size:14px;font-weight:600;border:1px solid var(--rule);padding:8px 14px}
+@media (max-width:920px){.founder{grid-template-columns:1fr;gap:40px}}
+
+/* Klien */
+.clients{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.clients span{padding:22px 18px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--display);font-weight:700;font-size:18px;color:var(--navy)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:56px}
+.case b{display:block;font-family:var(--display);font-size:52px;font-weight:700;color:var(--blue);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.case span{display:block;margin-top:12px;font-size:15px;color:var(--muted);max-width:30ch}
+@media (max-width:920px){.clients{grid-template-columns:1fr 1fr}.cases{grid-template-columns:1fr;gap:28px}}
+
+/* CTA akhir */
+.final{background:var(--blue);color:#fff;padding:110px 0;position:relative;overflow:hidden}
+.final-mark{position:absolute;left:-160px;bottom:-200px;width:560px;height:560px;opacity:.12;pointer-events:none}
+.final h2{font-size:clamp(56px,9vw,120px);font-weight:800;letter-spacing:-.04em;line-height:.92}
+.final .lead{color:#DCE8F7;margin-top:24px;font-size:20px}
+.final .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.final .btn-blue{background:#fff;color:var(--navy)}
+.final .btn-blue:hover{background:#E8F0FA}
+.final .btn-line{color:#fff;border-color:rgba(255,255,255,.6)}
+.final .contact{margin-top:40px;font-size:15px;color:#DCE8F7;display:flex;gap:28px;flex-wrap:wrap}
+.final .contact a{color:#fff;font-weight:700}
+
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start;margin-top:48px}
+.cfg-group+.cfg-group{margin-top:40px}
+.cfg-group h3{font-size:14px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.cfg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.opt{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;background:var(--paper);border:1px solid var(--rule);cursor:pointer;transition:border-color .15s ease}
+.opt:hover{border-color:var(--blue-hi)}
+.opt:has(input:checked){border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+.opt input{position:absolute;top:16px;right:16px;width:18px;height:18px;margin:0;accent-color:var(--blue);cursor:pointer}
+.opt .idx{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.opt b{font-family:var(--display);font-size:18px;padding-right:28px;line-height:1.2}
+.opt small{font-size:13px;color:var(--muted);line-height:1.4}
+.opt .pp{margin-top:auto;padding-top:10px;font-family:var(--display);font-size:20px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.opt .pp span{font-family:var(--body);font-size:12px;font-weight:600;color:var(--muted);margin-left:4px}
+.summary{position:sticky;top:92px;background:var(--paper);border:1px solid var(--rule);padding:28px}
+.summary h3{font-size:24px;margin-top:8px}
+.sum-list{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--rule)}
+.sum-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sum-list li span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum-list .sum-empty{display:block;color:var(--muted);text-align:center;padding:28px 0}
+.sum-tot{display:grid;gap:8px;margin:20px 0}
+.sum-tot div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--muted)}
+.sum-tot b{font-family:var(--display);font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+.summary .btn{width:100%;justify-content:center}
+.summary p.fine{margin-top:14px;font-size:12px;color:var(--muted)}
+@media (max-width:920px){.cfg{grid-template-columns:1fr}.summary{position:static}}
+
+  .lp-hero-sub .tag{background:transparent;padding:0;border-radius:0;white-space:normal}
+  :global(.lp27 .sum-list li),
+  :global(.lp27 .sum-tot div){display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+  :global(.lp27 .sum-list li span){color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  :global(.lp27 .sum-list .sum-empty){display:block;color:var(--muted);text-align:center;padding:28px 0}
+  :global(.lp27 .sum-tot){display:grid;gap:8px;margin:20px 0}
+  :global(.lp27 .sum-tot div){padding:0;border-bottom:0;font-size:14px;color:var(--muted)}
+  :global(.lp27 .sum-tot b){font-family:var(--display);font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+</style>
+
+<script is:inline>
+(function(){
+  const fmt=n=>'Rp '+n.toLocaleString('id-ID');
+  const SUF={sekali:'/ proyek',bulan:'/ bulan',tahun:'/ tahun'};
+  const LBL={sekali:'Sekali / per proyek',bulan:'Per bulan',tahun:'Per tahun'};
+  const WA='https://wa.me/6281289895646';
+  const list=document.getElementById('sum-list');
+  const tot=document.getElementById('sum-tot');
+  const btn=document.getElementById('wa-btn');
+  function render(){
+    const picked=[...document.querySelectorAll('input[data-price]')].filter(i=>i.checked);
+    list.replaceChildren();
+    if(!picked.length){
+      const li=document.createElement('li');
+      li.className='sum-empty';
+      li.textContent='Belum ada layanan dipilih';
+      list.append(li);
+    }
+    const sums={};
+    for(const i of picked){
+      const p=+i.dataset.price, u=i.dataset.unit;
+      sums[u]=(sums[u]||0)+p;
+      const li=document.createElement('li');
+      const s=document.createElement('span');
+      s.textContent=fmt(p)+' '+SUF[u];
+      li.append(i.dataset.name, s);
+      list.append(li);
+    }
+    tot.replaceChildren();
+    for(const u of Object.keys(LBL)){
+      if(!sums[u]) continue;
+      const d=document.createElement('div');
+      const l=document.createElement('span');
+      l.textContent=LBL[u];
+      const b=document.createElement('b');
+      b.textContent=fmt(sums[u]);
+      d.append(l,b);
+      tot.append(d);
+    }
+    const lines=picked.map(i=>'- '+i.dataset.name+' ('+fmt(+i.dataset.price)+' '+SUF[i.dataset.unit]+')');
+    const msg=picked.length
+      ? 'Halo Cardi, saya tertarik dengan paket berikut:\n'+lines.join('\n')+'\n\nMohon info lebih lanjut.'
+      : 'Halo Cardi, saya ingin konsultasi paket layanan.';
+    btn.href=WA+'?text='+encodeURIComponent(msg);
+  }
+  document.addEventListener('change',render);
+  render();
+})();
+</script>
