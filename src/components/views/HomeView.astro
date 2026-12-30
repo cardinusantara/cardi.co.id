@@ -76,6 +76,11 @@ const translatePath = useTranslatedPath(lang);
         <div class="mega-mobile-nav"><a href="#portofolio">Portofolio</a><a href="#paket">Paket</a><a href="#tentang">Tentang</a><a href="#ekosistem">Ekosistem</a></div>
       </div>
     </nav>
+    <button class="burger-btn" id="lpBurger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="product-menu">
+      <span class="bar bar-1"></span>
+      <span class="bar bar-2"></span>
+      <span class="bar bar-3"></span>
+    </button>
     <a class="btn btn-blue btn-sm" href={translatePath("/cek-brand/")}>Cek brand gratis</a>
   </div>
 </header>
@@ -1006,31 +1011,87 @@ header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-botto
   :global(.lp27 .sum-tot){display:grid;gap:8px;margin:20px 0}
   :global(.lp27 .sum-tot div){padding:0;border-bottom:0;font-size:14px;color:var(--muted)}
   :global(.lp27 .sum-tot b){font-family:var(--display);font-size:22px;color:var(--navy);font-variant-numeric:tabular-nums}
+
+  /* Toggle navbar mobile (mengikuti gaya navbar lama) */
+  @media(max-width:920px){
+    .burger-btn{display:inline-flex}
+    .nav>.btn-blue{padding:10px 14px;font-size:13px}
+  }
+
+  /* Combo box berlapis Produk & Layanan khusus mobile */
+  @media(max-width:700px){
+    .nav>.btn-blue{display:none}
+    #product-menu{display:flex;flex-direction:column}
+    #product-menu[hidden]{display:none}
+    .mega-grid{order:1}
+    .mega-mobile-nav{order:2}
+    .mega-bottom{order:3}
+    .mega-mobile-nav{display:flex;flex-direction:column;gap:10px;padding:16px;border-top:1px solid var(--rule)}
+    .mega-mobile-nav a{
+      display:flex;align-items:center;justify-content:space-between;
+      background:var(--soft);color:var(--ink);
+      font-size:16px;font-weight:700;
+      padding:14px 16px;border-radius:14px;
+    }
+    .mega-mobile-nav a:hover{background:#e7effb}
+    .mega-bottom>div:first-child{display:none}
+    .mega-actions .btn[href*="wa.me"]{display:none}
+    .mega-actions{width:100%}
+    .mega-actions .btn{width:100%;flex:1;justify-content:center}
+    .mega-unit-title{position:relative;cursor:pointer;min-height:52px;padding-right:28px}
+    .mega-unit-title::after{content:"";position:absolute;right:4px;top:23px;width:7px;height:7px;border-bottom:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg);transition:transform .18s}
+    .mega-unit.open .mega-unit-title::after{transform:translateY(3px) rotate(225deg)}
+    .mega-unit .mega-lead,
+    .mega-unit .mega-services,
+    .mega-unit .mega-unit-link{display:none}
+    .mega-unit.open .mega-lead{display:block}
+    .mega-unit.open .mega-services{display:grid}
+    .mega-unit.open .mega-unit-link{display:block}
+  }
 </style>
 
 <script is:inline>
 (function(){
   const button=document.getElementById('product-menu-button');
+  const burger=document.getElementById('lpBurger');
   const panel=document.getElementById('product-menu');
   function setOpen(open,restoreFocus=false){
     panel.hidden=!open;
     button.setAttribute('aria-expanded',String(open));
-    if(restoreFocus) button.focus();
+    if(burger){
+      burger.classList.toggle('active',open);
+      burger.setAttribute('aria-expanded',String(open));
+    }
+    if(!open) document.querySelectorAll('.mega-unit.open').forEach(function(u){ u.classList.remove('open') });
+    if(restoreFocus){
+      const trigger=(burger && getComputedStyle(burger).display!=='none')?burger:button;
+      trigger.focus();
+    }
   }
   button.addEventListener('click',()=>setOpen(panel.hidden));
+  if(burger) burger.addEventListener('click',()=>setOpen(panel.hidden));
   button.addEventListener('keydown',e=>{
     if(!panel.hidden&&e.key==='Tab'&&!e.shiftKey){e.preventDefault();panel.querySelector('a').focus()}
     if(e.key==='ArrowDown'){e.preventDefault();setOpen(true);panel.querySelector('a').focus()}
   });
-  document.addEventListener('click',e=>{
-    if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target)) setOpen(false);
-  });
+  const outside=e=>!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target)&&!(burger&&burger.contains(e.target));
+  document.addEventListener('click',e=>{if(outside(e)) setOpen(false)});
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!panel.hidden){e.preventDefault();setOpen(false,true)}
   });
   panel.addEventListener('click',e=>{if(e.target.closest('a')) setOpen(false)});
-  document.addEventListener('focusin',e=>{
-    if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target)) setOpen(false);
+  document.addEventListener('focusin',e=>{if(outside(e)) setOpen(false)});
+  // Mobile: klik judul unit membuka/deskripsi + menu + link jelajahi unit itu
+  document.querySelectorAll('.mega-unit-title').forEach(function(title){
+    title.addEventListener('click',function(e){
+      if(!matchMedia('(max-width:700px)').matches) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const unit=title.closest('.mega-unit');
+      const willOpen=!unit.classList.contains('open');
+      document.querySelectorAll('.mega-unit.open').forEach(function(u){u.classList.remove('open')});
+      if(willOpen) unit.classList.add('open');
+    });
   });
 })();
 </script>
